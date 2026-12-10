@@ -10,7 +10,103 @@ permissions:
   contents: read
 
 jobs:
+  # Build the private Atmosphere branch whose name matches this tag. This job
+  # only gets read access to the nxcfw repo, so the Docker build never sees a
+  # write token. The result is a small zip handed to the release job.
+  #
+  # Requires a read-only fine-grained PAT for laleeroy/Atmosphere- stored as
+  # the RO_TOKEN secret (GITHUB_TOKEN cannot read another repo).
+  atmosphere:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    outputs:
+      ams_version: ${{ steps.ver.outputs.ams_version }}
+      hos_version: ${{ steps.ver.outputs.hos_version }}
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@v1.3.1
+        with:
+          tool-cache: false
+          large-packages: true
+          swap-storage: true
+
+      # Give a clear error instead of a checkout failure when the tag has no
+      # matching branch yet.
+      - name: Verify Atmosphere branch exists
+        env:
+          GH_TOKEN: ${{ secrets.RO_TOKEN }}
+        run: |
+          if ! gh api "repos/laleeroy/Atmosphere-/branches/${TAG}" >/dev/null 2>&1; then
+            echo "::error::laleeroy/Atmosphere- has no branch named '${TAG}'"
+            exit 1
+          fi
+
+      - name: Checkout Atmosphere (${{ github.ref_name }})
+        uses: actions/checkout@v4
+        with:
+          repository: laleeroy/Atmosphere-
+          ref: ${{ github.ref_name }}
+          path: atmosphere-src
+          token: ${{ secrets.RO_TOKEN }}
+          persist-credentials: false
+
+      - name: Verify checked-out branch
+        working-directory: atmosphere-src
+        run: |
+          set -euo pipefail
+          actual="$(git rev-parse --abbrev-ref HEAD)"
+          [ "$actual" = "${TAG}" ] || {
+            echo "::error::Expected branch '${TAG}', checked out '$actual'"
+            exit 1
+          }
+
+      # Same header the local build script uses: Atmosphere version and the
+      # firmware it supports.
+      - name: Read Atmosphere / firmware version
+        id: ver
+        working-directory: atmosphere-src
+        run: |
+          set -euo pipefail
+          VER_FILE=libraries/libvapours/include/vapours/ams/ams_api_version.h
+          read_define() {
+            awk -v name="$1" '$1 == "#define" && $2 == name {print $3}' "$VER_FILE" | tr -d '[:space:]'
+          }
+          MAJOR=$(read_define ATMOSPHERE_RELEASE_VERSION_MAJOR)
+          MINOR=$(read_define ATMOSPHERE_RELEASE_VERSION_MINOR)
+          MICRO=$(read_define ATMOSPHERE_RELEASE_VERSION_MICRO)
+          HOS_MAJOR=$(read_define ATMOSPHERE_SUPPORTED_HOS_VERSION_MAJOR)
+          HOS_MINOR=$(read_define ATMOSPHERE_SUPPORTED_HOS_VERSION_MINOR)
+          HOS_MICRO=$(read_define ATMOSPHERE_SUPPORTED_HOS_VERSION_MICRO)
+          echo "ams_version=${MAJOR}.${MINOR}.${MICRO}" >> "$GITHUB_OUTPUT"
+          echo "hos_version=${HOS_MAJOR}.${HOS_MINOR}.${HOS_MICRO}" >> "$GITHUB_OUTPUT"
+
+      - name: Build Atmosphere
+        working-directory: atmosphere-src
+        env:
+          IMAGE: devkitpro/devkita64:latest
+        run: ./scripts/build-atmosphere-docker.sh --build-libnx --hoc-oc --clean-build
+
+      - name: Collect Atmosphere zip
+        run: |
+          set -euo pipefail
+          zip=$(find atmosphere-src/out/nintendo_nx_arm64_armv8a/release \
+                  -maxdepth 1 -name 'atmosphere-*.zip' ! -name '*debug*' \
+                  -printf '%T@ %p\n' | sort -nr | head -n1 | cut -d' ' -f2-)
+          [ -n "$zip" ] || { echo "::error::no atmosphere zip produced"; exit 1; }
+          cp "$zip" atmosphere.zip
+
+      - name: Upload Atmosphere zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: atmosphere
+          path: atmosphere.zip
+          if-no-files-found: error
+          retention-days: 7
+
   build:
+    needs: atmosphere
     runs-on: ubuntu-latest
     permissions:
       contents: write # create the release
@@ -24,7 +120,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          ref: ${{ github.ref_name }}
           fetch-depth: 0
+
+      # The zip produced by the atmosphere job. build.py extracts it over the
+      # SD card after installing tools but before applying configs/.
+      - name: Download Atmosphere
+        uses: actions/download-artifact@v4
+        with:
+          name: atmosphere
 
       # The tag is a frozen snapshot: its manifest.json is stale (it predates the
       # last commit-manifest push). Replace it with the default branch's copy so
@@ -81,7 +185,7 @@ jobs:
           PY
 
       - name: Compile
-        run: python build.py --jobs "$(nproc)" --zip "8BP-${TAG}.zip"
+        run: python build.py --jobs "$(nproc)" --overlay atmosphere.zip --zip "8BP-${TAG}.zip"
 
       # Header (build date, checksum) + the changelog written by build.py
       - name: Write release notes
@@ -92,6 +196,8 @@ jobs:
 
           {
             echo "- **Build date:** $(TZ='Asia/Manila' date +'%Y-%m-%d %H:%M:%S') PHT"
+            echo "- **Atmosphere:** ${{ needs.atmosphere.outputs.ams_version }} (branch \`${TAG}\`)"
+            echo "- **Supported firmware:** ${{ needs.atmosphere.outputs.hos_version }}"
             echo "- **SHA-256:** \`$(sha256sum "8BP-${TAG}.zip" | cut -d' ' -f1)\`"
             echo
             cat changelog.md

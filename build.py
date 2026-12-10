@@ -614,6 +614,8 @@ def main():
     ap.add_argument("--cache-dir", default=str(here / ".cache"))
     ap.add_argument("--fail-fast", action="store_true", help="stop at first failing tool")
     ap.add_argument("--zip", metavar="FILE", help="zip the result to FILE")
+    ap.add_argument("--overlay", action="append", default=[], metavar="ZIP",
+                    help="extract ZIP over the build (after tools, before configs)")
     ap.add_argument("--no-manifest", action="store_true",
                     help="don't write manifest.json / changelog.md")
     ap.add_argument("--diff", nargs=2, metavar=("OLD", "NEW"),
@@ -682,6 +684,13 @@ def main():
             pool.shutdown(wait=False, cancel_futures=True)
 
     finalize([t["repo"] for t in ok if t.get("repo")], build, args.dry_run)
+
+    # Overlay extra archives (e.g. a locally built Atmosphere) on top of the
+    # tools, but before configs/ so the user's configs always win.
+    for z in map(Path, args.overlay):
+        log(f"\noverlay: {z}")
+        if not args.dry_run:
+            unzip(z, build)
 
     cfg_files = []
     if not args.no_configs:
