@@ -25,24 +25,8 @@ jobs:
     env:
       TAG: ${{ github.ref_name }}
     steps:
-      - name: Free disk space
-        uses: jlumbroso/free-disk-space@v1.3.1
-        with:
-          tool-cache: false
-          large-packages: true
-          swap-storage: true
-
-      # Give a clear error instead of a checkout failure when the tag has no
-      # matching branch yet.
-      - name: Verify Atmosphere branch exists
-        env:
-          GH_TOKEN: ${{ secrets.RO_TOKEN }}
-        run: |
-          if ! gh api "repos/laleeroy/Atmosphere-/branches/${TAG}" >/dev/null 2>&1; then
-            echo "::error::laleeroy/Atmosphere- has no branch named '${TAG}'"
-            exit 1
-          fi
-
+      # RO_TOKEN must be able to read laleeroy/Atmosphere-. If the token has no
+      # access, or the branch does not exist, checkout fails here.
       - name: Checkout Atmosphere (${{ github.ref_name }})
         uses: actions/checkout@v4
         with:
