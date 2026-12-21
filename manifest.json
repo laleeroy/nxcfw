@@ -1,18 +1,18 @@
 {
   "schema": 1,
-  "built": "2026-12-10T10:18:58Z",
-  "commit": "61c90c993fd524e38ca922626aab7c7ea3d0a7fa",
+  "built": "2026-12-21T05:29:46Z",
+  "commit": "e06acd88c72265e39c06880881c8b79ffd99fe7c",
   "tools": {
     "hekate": {
       "repo": "CTCaer/hekate",
       "section": "Payloads",
-      "version": "v6.5.5",
+      "version": "v6.5.6",
       "assets": [
         {
-          "name": "hekate_ctcaer_6.5.5_Nyx_1.9.5.zip",
-          "url": "https://github.com/CTCaer/hekate/releases/download/v6.5.5/hekate_ctcaer_6.5.5_Nyx_1.9.5.zip",
-          "sha256": "e3c6613fc9e099d00683063855812a6059247da6e9d75f2caa203f9e78e5df56",
-          "content": "999a8e2a9ac6090f025f0659bcd25b91f53cfbb57fb4174c15e8613f11113c92"
+          "name": "hekate_ctcaer_6.5.6_Nyx_1.9.5.zip",
+          "url": "https://github.com/CTCaer/hekate/releases/download/v6.5.6/hekate_ctcaer_6.5.6_Nyx_1.9.5.zip",
+          "sha256": "879d539350d830c6afb4d8f6baf5a7c604dc63c162899074e38441a663a47cf7",
+          "content": "5a067958495d2012b0f051b5c15289f4531f8d3171cfeb7d9119ff424c395a6d"
         }
       ]
     },
@@ -71,13 +71,13 @@
     "sphaira": {
       "repo": "NaGaa95/sphaira",
       "section": "Homebrews",
-      "version": "1.1.2",
+      "version": "1.1.4",
       "assets": [
         {
           "name": "sphaira.zip",
-          "url": "https://github.com/NaGaa95/sphaira/releases/download/1.1.2/sphaira.zip",
-          "sha256": "6f51373b3b7e34691626e1a2eb4a74f3e2596d83ac8c34ed0fbf293d3a7971e1",
-          "content": "640b0a66c8863c6af5deb5549c37af7ed3cc1031a28cfe2098cb0a6c669fbe41"
+          "url": "https://github.com/NaGaa95/sphaira/releases/download/1.1.4/sphaira.zip",
+          "sha256": "1f136a006a60877e5cbf08fe787548ca2c4c980e3cd77fda2b58526fb3c5b528",
+          "content": "10c60f2f46baa233b49c7dbd81a92ccfdfc0543b52818d66a953a448a561628a"
         }
       ]
     },
@@ -97,13 +97,13 @@
     "SaltyNX": {
       "repo": "masagrator/SaltyNX",
       "section": "Homebrews",
-      "version": "2.1.4",
+      "version": "2.1.5",
       "assets": [
         {
           "name": "SaltyNX.zip",
-          "url": "https://github.com/masagrator/SaltyNX/releases/download/2.1.4/SaltyNX.zip",
-          "sha256": "b96072fc1266febce624db66dce00079106d22ebdcb9bd9876724a5a5edb22aa",
-          "content": "41c9a1870cf959a69405f1554fc4916e704fb455138c66aa5ca5a277181bdc17"
+          "url": "https://github.com/masagrator/SaltyNX/releases/download/2.1.5/SaltyNX.zip",
+          "sha256": "6af47f3fab66c28187235eaa6f5b853a1bcbed4c8b7ca95b04547107cdb06104",
+          "content": "c562a90dda4656cfa4af2d0430d220006c81feb362e219c2534503035f6d10f1"
         }
       ]
     },
@@ -181,13 +181,13 @@
     "Horizon-OC": {
       "repo": "ppkantorski/Horizon-OC",
       "section": "Overlays",
-      "version": "2.6.1.2",
+      "version": "2.6.1.3",
       "assets": [
         {
           "name": "sys-clk-hoc.zip",
-          "url": "https://github.com/ppkantorski/Horizon-OC/releases/download/2.6.1.2/sys-clk-hoc.zip",
-          "sha256": "39c73028ac908e01ef64e6cb027da03229f7bc15e9ab9df0891d3d5819e92757",
-          "content": "94c3a359a0ff49530f6d496137da0ee313446ae103f7940572ef4e13105a05a2"
+          "url": "https://github.com/ppkantorski/Horizon-OC/releases/download/2.6.1.3/sys-clk-hoc.zip",
+          "sha256": "7ea6eb05afc9695473cc048098e37b3e930875b9693475f8440946bcf0487eb0",
+          "content": "5670ea8ce7b710759c09ba4a10eb305782ea87676901c030d08a2a9f08a33b85"
         }
       ]
     },
@@ -259,13 +259,13 @@
     "MissionControl": {
       "repo": "ndeadly/MissionControl",
       "section": "Overlays",
-      "version": "v0.16.1",
+      "version": "v0.16.2",
       "assets": [
         {
-          "name": "MissionControl-0.16.1-master-47e5d82e.zip",
-          "url": "https://github.com/ndeadly/MissionControl/releases/download/v0.16.1/MissionControl-0.16.1-master-47e5d82e.zip",
-          "sha256": "d62f955f3c4545167b24ea7b6f446a06cd7cd03d5470bf279acf41e7d6ec8379",
-          "content": "6d3b445b7979701facec0e8da618a348bc9ee0474248fa472c646f04ae1a63b2"
+          "name": "MissionControl-0.16.2-master-ae377e66.zip",
+          "url": "https://github.com/ndeadly/MissionControl/releases/download/v0.16.2/MissionControl-0.16.2-master-ae377e66.zip",
+          "sha256": "b36fe8478bd498a69915ed293f5f3a008b6ee3397e1f365867e6153a8e8d41a9",
+          "content": "9c2255c9aa6dd2347b719ce2adb1772bc630eeb5d2d95aee844ade81a6d236e6"
         }
       ]
     },
@@ -316,7 +316,7 @@
         {
           "name": "main.zip",
           "url": "https://github.com/Ultra-NX/UltraNX/archive/refs/heads/main.zip",
-          "sha256": "62becd13358aa8d9a22ac591134564671a708ae7afcebdaf0684ed33ba079c78",
+          "sha256": "9c4b525998e520809627146c93d7f675368f6f46f08ad9b2fff0e3769922c3ee",
           "content": "0f830ae1189a3480f17b9dde09b32a0106c2afb758eddb3f88a3cfae6d2d47c2"
         }
       ]
@@ -378,25 +378,25 @@
     "SaltySD/exceptions.txt": "0ebb74938de19979a71f23ff39e9e2517e2bbc997f6772acec75e7783c493c37",
     "SaltySD/flags/log.flag": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "SaltySD/saltynx_bootstrap.elf": "053e1d8496b9dde1a006a867ae89fcda4329f55b2b5b820104fcaeafdac7f6aa",
-    "SaltySD/saltynx_bootstrap32.elf": "ab6840516a70222e81b9b63cb9b5f5b9047817a19ad8db3cf76c03add53d6d54",
-    "SaltySD/saltynx_core.elf": "f9f339410cb50b183992848e8284c360f29a478ca64cb0047f3d3e8192f47d1c",
-    "SaltySD/saltynx_core32.elf": "657b7b9ce6f2351216df9928add850a6abd3e812576bd9a9965555415ef8d0af",
+    "SaltySD/saltynx_bootstrap32.elf": "4ef27b3476dbc6148a67bbd6a77a2563fa5ce2c224adfe64ce3e7898ebe8b2e2",
+    "SaltySD/saltynx_core.elf": "18167e8f0083ee2dece38793df7e8532e13d4bec55298f3c3a2369dfd06c3d89",
+    "SaltySD/saltynx_core32.elf": "f0ff401c15a0982977cbe927b4c93378e7e4330b7ba11f505b1ca85b3349cd42",
     "atmosphere/config/override_config.ini": "a7a16bd516e5ed12c021077614e72b1f148cfdc99e8cdb5da3ada7eb931b6e4a",
     "atmosphere/config/system_settings.ini": "e9aee846e1d8268545bb742ee235f59ddf4bae6f3e97d6a59740a8af6c7c50a2",
     "atmosphere/config/version": "03c8aedeb20534d9b797488b339cea84ad4765c063ba36010d39b79ed5ec0fac",
-    "atmosphere/contents/0000000000534C56/exefs.nsp": "f0b226b2572ca230523edf84364ed6d99cf1588f56ce5eef2e993c7d30657035",
+    "atmosphere/contents/0000000000534C56/exefs.nsp": "89011c979fe7483b4a258ee99fd7d15f722e70dd072f3ec5372ff526af154943",
     "atmosphere/contents/0000000000534C56/flags/boot2.flag": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "atmosphere/contents/0000000000534C56/toolbox.json": "c996a7784ccb3c91960b5de6d522c77d0b61fcf02858b0f51f178f58d471e7b9",
+    "atmosphere/contents/0000000000534C56/toolbox.json": "e6a6aab54b1344c15cc935092e676f3535309439c443a2f0ecdd62837ef09888",
     "atmosphere/contents/00FF0000000002AA/exefs.nsp": "aa8779a42c9f8011310b36bdaf221e7b4f7bd67b7b89e8198756646d7698256a",
     "atmosphere/contents/00FF0000000002AA/flags/boot2.flag": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "atmosphere/contents/00FF0000000002AA/toolbox.json": "67ce1d221737ee48579a16d24c16b6a8b7d95c80e6f35148a573f775f23a8f37",
-    "atmosphere/contents/00FF0000636C6BFF/exefs.nsp": "f4d8223205d409fa78f25031e65c3fc16d594b05d7716debb1a9208655f1d022",
+    "atmosphere/contents/00FF0000636C6BFF/exefs.nsp": "c535dd96c1c6275535da29f80dc81222666d55852bf367fcd9d9bf9e43aa9739",
     "atmosphere/contents/00FF0000636C6BFF/flags/boot2.flag": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "atmosphere/contents/00FF0000636C6BFF/toolbox.json": "87ecae20175d099c5dbd0b52cc1236881b44ce21d89accf3ce9dee5300b1b967",
+    "atmosphere/contents/00FF0000636C6BFF/toolbox.json": "36b0a129688490eb0af32945050de87c0f49858dda42a31ee9cccb9abe2e8c1b",
     "atmosphere/contents/0100000000000352/exefs.nsp": "41063742ef3cf9f39a06463a431019df479bb4300cfae04828848a089e3007f5",
     "atmosphere/contents/0100000000000352/flags/boot2.flag": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "atmosphere/contents/0100000000000352/toolbox.json": "79b7f8f9b280f6538ccc7e50e67c38c4440d4f85f4b60435a9d5d5fbdc80d1eb",
-    "atmosphere/contents/010000000000bd00/exefs.nsp": "d80fcff737b077caf8df6ad63ca05d752b2f5c9c40995c5e6d44adcc73a0d9e1",
+    "atmosphere/contents/010000000000bd00/exefs.nsp": "a367351d9a963d78f2455d349bf984a82e9df88f0189bd35f6a85bd57a057b0e",
     "atmosphere/contents/010000000000bd00/flags/boot2.flag": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "atmosphere/contents/010000000000bd00/mitm.lst": "ea2d5b800b31625f3caccf78b0cf16338df4400d1de914bc696859c88f8ad7a4",
     "atmosphere/contents/010000000000bd00/toolbox.json": "61ecf37f5d42cb97767cd750627eede691b7c505342c26e656ad4bf2b1f73ee4",
@@ -549,7 +549,7 @@
     "atmosphere/kips/hoc.kip": "d204c96084100422cc26666f8eddc33c89b92678ade0e48b6b66052469d7a0d7",
     "atmosphere/package3": "f2c72c31654612659e91ec6e688b5dfb996a9464abec02dd7f5384fcdc93ab37",
     "atmosphere/reboot_payload.bin": "590466bc49f26846afd1372f64ca8b1b94db8657878b47bfc58608e1a2aa6c0a",
-    "atmosphere/stratosphere.romfs": "cc010d9990a9a2dce7bf143497a52f3002799f7b3e01a829a1dfefbf90ccdfe1",
+    "atmosphere/stratosphere.romfs": "23bd43019ebb1decc056f5772dcc8484a19f74789bc31ca7cf7b02344fd1b922",
     "bootloader/hekate_ipl.ini": "8542ca43e02f5a7384b209fe20db179b9296171c5f79e38ffdca86562ee73fb9",
     "bootloader/ini/tools.ini": "7ade30547193fe66e74585ee2fc3c42a13026922758289ca226bd4fc2149be33",
     "bootloader/nyx.ini": "834219d476feffd093c97119ec9957a7d6ca23bd03ed51c6e5712d9a8ad9ab99",
@@ -564,7 +564,7 @@
     "bootloader/res/switch/icon_switch.bmp": "812ce27e63c5eed568e38e13965272d9507342673d1bb5f935d2cd152b7f80ce",
     "bootloader/res/tools/icon_lockpick.bmp": "962cac97688f9ffd9657f7fadbde84e03c51ece5ce0f30999d4d6886c3648bfe",
     "bootloader/res/tools/icon_rp.bmp": "45ed2d0ccecd93e185f6f07bc0cd11b191ef4b425b84f752b4fad8ca11996bf9",
-    "bootloader/sys/emummc.kipm": "a0154fcbd43dad6ef5d076e5565ed4a8216686aeab89b3107878f33d33a63d22",
+    "bootloader/sys/emummc.kipm": "f03fe517477a20376cd49e4c23fff63c61f1246f2aedf56764403e1ca4a0621f",
     "bootloader/sys/l4t/bpmpfw.bin": "943463950880ae7892a1eb8d3a280b3f86083bca0164c663bf4126210be73ecb",
     "bootloader/sys/l4t/bpmpfw_b01.bin": "19e907f80a8760da39d6a97fae825955daacccc6c1a382e22df52169e39ac09b",
     "bootloader/sys/l4t/mtc_tbl_b01.bin": "12e49e9770b61539d072c6145700659977917076325540aeba9022ff51672822",
@@ -576,12 +576,13 @@
     "bootloader/sys/nyx.bin": "309f58f934b50c4ae990f8dbb02b7106c16b9391bb1e516d66f1aa48871d1e6d",
     "bootloader/sys/res.pak": "3570aa7a28b6c7cc3bd1003f3e0aa6e3ef58064da9708717b18ab1e178f959bc",
     "bootloader/sys/thk.bin": "4c04434899d04a364fe9cb98aa98c0a3f0bb5c4ba42deab15e0485e9872519e2",
-    "bootloader/update.bin": "09752abd207803708add6e22151e94b71ffbaaff769d1bad759584b76ef6f05e",
+    "bootloader/update.bin": "5d45240b30c4f47863225c09cd1ff234e28f5276ba6e9ce32d60ffd7b10bf0a5",
     "config/BootSoundNX/sound/bootsound.mp3": "8729188c95b00c9aa2b0ea86149ad14266d7190db87464899f5dd0bfcfa9cf82",
     "config/MissionControl/missioncontrol.ini.template": "c864a3aa6b86bd2f71685fa4a23262c78d2310d5264af202358c3786789aa986",
     "config/ftpsrv/config.ini": "5bc4e1b1b02f8c284e5756d0c49e24d78e86dce5c7f825c20ec73f5bc6596053",
     "config/lockpick_rcm_pro/config.ini": "f645104ed578c8b4575da1176f672e9316555121bdbd1a1cde56a5fbb1c3db0a",
     "config/sphaira/config.ini": "957db39496c13e37c68df6b0a3eda32752fe584fc9657164214aba15d151a985",
+    "config/sphaira/plugins/video.plugin": "5ffb3509c236c8ae4c3c0f4bdb5a3bcfdf6a8dc7a96193d4435047fd30dc04d1",
     "config/sphaira/themes/default_music.bfstm": "f3216074e3cef32703110b8eee49e3d59f095f47e70023ba3616a5c17f0bfa4a",
     "config/ultrahand/.sounds/default.zip": "6fbe5ab429b3236332e51568063a507b8cd2b8485b277c26199eb1aa713286e1",
     "config/ultrahand/assets/ppkantorski-1.rgba": "55da69ea7ce3af87a0d0deb0d00b9f0ac7c43fd08cfa9768bd79b9c6a793d0c5",
@@ -631,8 +632,8 @@
     "emuiibo/overlay/lang/zh-Hans.json": "b9a95d4ca4fe90343e0fe50f7df861ed711d28a2e47d099d3c0c201e968923f0",
     "emuiibo/overlay/lang/zh-Hant.json": "59bbc77023cf3f5497a83ae484e22c487cfa9c64b0a6bcb1ee52f2a82e1feb3a",
     "exosphere.ini": "c70e8927e703bbe1646a60480f6edb23bc51ea140a9db0e9f0d328b2929d455a",
-    "hbmenu.nro": "e63d288c5dfa214c4278538244250a4e88744411fc957d8f026343118d1f7b78",
-    "payload.bin": "09752abd207803708add6e22151e94b71ffbaaff769d1bad759584b76ef6f05e",
+    "hbmenu.nro": "76d5d20bf246c786445a1080ca1c287b8148f8c6bd08b0668f9b871f71b477ad",
+    "payload.bin": "5d45240b30c4f47863225c09cd1ff234e28f5276ba6e9ce32d60ffd7b10bf0a5",
     "switch/.overlays/FPSLocker.ovl": "aafc86615b9dc6e5a24269d130612ba0eb7824228ae1ccf0e13e132ab4790ecd",
     "switch/.overlays/Khowel.ovl": "d7a308b1053004c5072b7530ddbbffbf58790edc713ff03905ce42e92b5148a4",
     "switch/.overlays/ReverseNX-RT-ovl.ovl": "5129a0e4bd3146664cc6f411a98322719bba62476c82ba6c729578f48ea00306",
@@ -649,14 +650,14 @@
     "switch/Ultrahand-Reload/Ultrahand-Reload.nro": "42efb8d03d760a91054f068aa59cb7d7ded70a6073695d1e454ab57fdc2420b7",
     "switch/appstore/.get/packages/BootSoundNX/info.json": "1bb58991e086aa39d9a38c9567768f9cc0fdd54454e2af36aedff2bfa022bb28",
     "switch/appstore/.get/packages/EdiZonOverlay/info.json": "44af048fbd6549836109be940ef8f8ca4cb45ee303379097ec6d87dd6abb91ad",
-    "switch/appstore/.get/packages/Hekate/info.json": "3f300d9b09f59f8f82c3db6c22e5b1bd2197a8ae5475dfd0e26b92ce569afc36",
-    "switch/appstore/.get/packages/MissionControl/info.json": "e51db65a008b6aec62bb0ddd01d2230602b6fc9156b222bd656001c3826e66eb",
+    "switch/appstore/.get/packages/Hekate/info.json": "4ea57f6f1ffaeaf20a0b1db141c96d83c282c2583ea4bd1108512c113f0d5611",
+    "switch/appstore/.get/packages/MissionControl/info.json": "860abb0756b407a5cb5401cd9ac77b26cc5fc01a2752231bd75aca0cae05c64e",
     "switch/appstore/.get/packages/NXthemes_Installer/info.json": "27095a20900ce41601b744ef6fa67b11d88889cf5febd09ce0c5f5237c33e55e",
     "switch/appstore/.get/packages/SaltyNX/info.json": "a8b46c74d05a109cd87171f553545866c12a01fd71668877f1a88d5cc15e7752",
-    "switch/appstore/.get/packages/UltrahandOverlay/info.json": "3099e4ca8cf97774a818e3e9f59878b409e786c09aca205d86ad94da2b01f255",
+    "switch/appstore/.get/packages/UltrahandOverlay/info.json": "bca58be6eea3166a013e49e6d00aa1fb98126c7d2e2aee085287ba40bf1ab2de",
     "switch/appstore/.get/packages/emuiibo/info.json": "f02e3f6f5408c12a0b69c0bfd65cb06f80ef401e115fb0e39372dfdd4287a098",
-    "switch/daybreak.nro": "636a91a3f1e0bbbbacc47de637add19e2e39148dd3991e5c93c9b9a53b136ae7",
-    "switch/sphaira/sphaira.nro": "e63d288c5dfa214c4278538244250a4e88744411fc957d8f026343118d1f7b78",
+    "switch/daybreak.nro": "0b34e44a45ee337fc3379f802a104c0e7c45afec9e8b7ce3b28a49cbb2b781fa",
+    "switch/sphaira/sphaira.nro": "76d5d20bf246c786445a1080ca1c287b8148f8c6bd08b0668f9b871f71b477ad",
     "themes/systemPatches/121FDD88B9A3EB71D99F936E45A0C76538C6B5AF000000000000000000000000.ips": "7603649ccd923dacce97e912e441fddc46af2c2ec3e4469641827d9bf916296c",
     "themes/systemPatches/154BECB1F64B08E685892C17742703E7C536C428000000000000000000000000.ips": "57452f975be338ba354ea53258b52e715b6c31e0977f7b6fb0397b7c13602a28",
     "themes/systemPatches/26CC3BC5AC534AE990B410769736EE81B919C999000000000000000000000000.ips": "d20ea30328cd03448b0748d3790d56a8ff787c432b1c233fd2a808856104197b",
