@@ -1,15 +1,64 @@
 name: Release
 
-# Push a tag (e.g. v1.2.0) to build the SD card and publish a release.
+# Push a tag (e.g. v1.2.0) to build the SD card and publish a release, or run
+# this workflow manually: blank tag = latest tag, or enter one to re-release it.
 on:
   push:
     tags:
       - "*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to release (blank = latest tag)"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: read
 
 jobs:
+  # Which tag this run releases: the pushed tag, the dispatch input, or (when
+  # the input is blank) the latest tag by creatordate. Tags here are
+  # lightweight, so creatordate is the tagged commit's date.
+  resolve:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.resolve.outputs.tag }}
+    steps:
+      - name: Resolve release tag
+        id: resolve
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}.git
+        run: |
+          set -euo pipefail
+          tag=""
+          case "$EVENT_NAME" in
+            push) tag="$REF_NAME" ;;
+            workflow_dispatch) tag="$INPUT_TAG" ;;
+            *) echo "::error::Unsupported event: $EVENT_NAME"; exit 1 ;;
+          esac
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          git init -q "$tmp"
+          git -C "$tmp" fetch -q --depth=1 "$REPO_URL" '+refs/tags/*:refs/tags/*'
+          if [ -z "$tag" ]; then
+            tag="$(git -C "$tmp" tag --sort=-creatordate | head -n 1)"
+          fi
+          [ -n "$tag" ] || { echo "::error::No tag resolved"; exit 1; }
+          git check-ref-format "refs/tags/$tag" || {
+            echo "::error::Invalid tag name: $tag"; exit 1;
+          }
+          git -C "$tmp" rev-parse -q --verify "refs/tags/$tag" >/dev/null || {
+            echo "::error::Tag not found: $tag"; exit 1;
+          }
+          printf 'tag=%s\n' "$tag" >> "$GITHUB_OUTPUT"
+          echo "Resolved release tag: **$tag** (event: $EVENT_NAME)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Resolved release tag: $tag"
+
   # Build the private Atmosphere branch whose name matches this tag. This job
   # only gets read access to the nxcfw repo, so the Docker build never sees a
   # write token. The result is a small zip handed to the release job.
@@ -17,21 +66,22 @@ jobs:
   # Requires a read-only fine-grained PAT for laleeroy/Atmosphere- stored as
   # the RO_TOKEN secret (GITHUB_TOKEN cannot read another repo).
   atmosphere:
+    needs: resolve
     runs-on: ubuntu-latest
     timeout-minutes: 180
     outputs:
       ams_version: ${{ steps.ver.outputs.ams_version }}
       hos_version: ${{ steps.ver.outputs.hos_version }}
     env:
-      TAG: ${{ github.ref_name }}
+      TAG: ${{ needs.resolve.outputs.tag }}
     steps:
       # RO_TOKEN must be able to read laleeroy/Atmosphere-. If the token has no
       # access, or the branch does not exist, checkout fails here.
-      - name: Checkout Atmosphere (${{ github.ref_name }})
+      - name: Checkout Atmosphere (${{ needs.resolve.outputs.tag }})
         uses: actions/checkout@v4
         with:
           repository: laleeroy/Atmosphere-
-          ref: ${{ github.ref_name }}
+          ref: ${{ needs.resolve.outputs.tag }}
           path: atmosphere-src
           token: ${{ secrets.RO_TOKEN }}
           persist-credentials: false
@@ -90,12 +140,16 @@ jobs:
           retention-days: 7
 
   build:
-    needs: atmosphere
+    needs: [resolve, atmosphere]
     runs-on: ubuntu-latest
     permissions:
       contents: write # create the release
+    # Never replace the same tag's release from two runs at once.
+    concurrency:
+      group: release-${{ needs.resolve.outputs.tag }}
+      cancel-in-progress: false
     env:
-      TAG: ${{ github.ref_name }}
+      TAG: ${{ needs.resolve.outputs.tag }}
       GH_TOKEN: ${{ github.token }}
       GITHUB_TOKEN: ${{ github.token }}
 
@@ -104,7 +158,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref_name }}
+          ref: ${{ needs.resolve.outputs.tag }}
           fetch-depth: 0
 
       # The zip produced by the atmosphere job. build.py extracts it over the
@@ -120,7 +174,7 @@ jobs:
       # like when this tag was created.
       - name: Refresh manifest baseline from default branch
         run: |
-          branch="${{ github.event.repository.default_branch }}"
+          branch="${{ github.event.repository.default_branch || 'master' }}"
           git fetch origin "$branch" --depth=1
           if git show "origin/$branch:manifest.json" > manifest.json.tmp 2>/dev/null; then
             mv manifest.json.tmp manifest.json
@@ -211,21 +265,21 @@ jobs:
 
   # Keep manifest.json in the repo: it is the baseline for the next changelog.
   commit-manifest:
-    needs: build
+    needs: [build, resolve]
     runs-on: ubuntu-latest
     permissions:
       contents: write # push to the default branch
     concurrency:
       group: commit-manifest
     env:
-      TAG: ${{ github.ref_name }}
-      BRANCH: ${{ github.event.repository.default_branch }}
+      TAG: ${{ needs.resolve.outputs.tag }}
+      BRANCH: ${{ github.event.repository.default_branch || 'master' }}
 
     steps:
       - name: Checkout default branch
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.repository.default_branch }}
+          ref: ${{ github.event.repository.default_branch || 'master' }}
 
       - name: Download manifest
         uses: actions/download-artifact@v4
