@@ -1,7 +1,8 @@
 name: Release
 
 # Push a tag (e.g. v1.2.0) to build the SD card and publish a release, or run
-# this workflow manually: blank tag = latest tag, or enter one to re-release it.
+# this workflow manually: blank tag = latest unreleased tag on the default
+# branch, or enter one to re-release it.
 on:
   push:
     tags:
@@ -9,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Tag to release (blank = latest tag)"
+        description: "Tag to release (blank = latest unreleased tag on default branch)"
         required: false
         type: string
         default: ""
@@ -19,42 +20,62 @@ permissions:
 
 jobs:
   # Which tag this run releases: the pushed tag, the dispatch input, or (when
-  # the input is blank) the latest tag by creatordate. Tags here are
-  # lightweight, so creatordate is the tagged commit's date.
+  # the input is blank) the newest tag merged into the default branch that has
+  # no release yet. Tags here are lightweight, so creatordate is the tagged
+  # commit's date. A blank dispatch therefore never overwrites an existing
+  # release; it fails instead when every merged tag is already released.
   resolve:
     runs-on: ubuntu-latest
     outputs:
       tag: ${{ steps.resolve.outputs.tag }}
     steps:
+      - name: Checkout default branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch || 'master' }}
+          fetch-depth: 0
       - name: Resolve release tag
         id: resolve
         env:
           EVENT_NAME: ${{ github.event_name }}
           REF_NAME: ${{ github.ref_name }}
           INPUT_TAG: ${{ inputs.tag }}
-          REPO_URL: ${{ github.server_url }}/${{ github.repository }}.git
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
           tag=""
+          from_blank=0
           case "$EVENT_NAME" in
             push) tag="$REF_NAME" ;;
             workflow_dispatch) tag="$INPUT_TAG" ;;
             *) echo "::error::Unsupported event: $EVENT_NAME"; exit 1 ;;
           esac
-          tmp="$(mktemp -d)"
-          trap 'rm -rf "$tmp"' EXIT
-          git init -q "$tmp"
-          git -C "$tmp" fetch -q --depth=1 "$REPO_URL" '+refs/tags/*:refs/tags/*'
           if [ -z "$tag" ]; then
-            tag="$(git -C "$tmp" tag --sort=-creatordate | head -n 1)"
+            from_blank=1
+            newest="$(git tag --merged HEAD --sort=-creatordate | head -n 1)"
+            while IFS= read -r candidate; do
+              [ -n "$candidate" ] || continue
+              if ! gh release view "$candidate" --repo "$REPO" >/dev/null 2>&1; then
+                tag="$candidate"
+                break
+              fi
+            done < <(git tag --merged HEAD --sort=-creatordate)
+            [ -n "$tag" ] || {
+              echo "::error::No unreleased tag on the default branch (newest merged tag: ${newest:-none}). Pass inputs.tag explicitly to re-release one."
+              exit 1
+            }
+            echo "Newest merged tag: ${newest:-none}; resolved unreleased tag: $tag"
           fi
-          [ -n "$tag" ] || { echo "::error::No tag resolved"; exit 1; }
           git check-ref-format "refs/tags/$tag" || {
             echo "::error::Invalid tag name: $tag"; exit 1;
           }
-          git -C "$tmp" rev-parse -q --verify "refs/tags/$tag" >/dev/null || {
+          git rev-parse -q --verify "refs/tags/$tag" >/dev/null || {
             echo "::error::Tag not found: $tag"; exit 1;
           }
+          if [ "$from_blank" -eq 0 ] && gh release view "$tag" --repo "$REPO" >/dev/null 2>&1; then
+            echo "::warning::Tag $tag already has a release; this run will replace it."
+          fi
           printf 'tag=%s\n' "$tag" >> "$GITHUB_OUTPUT"
           echo "Resolved release tag: **$tag** (event: $EVENT_NAME)" >> "$GITHUB_STEP_SUMMARY"
           echo "Resolved release tag: $tag"
